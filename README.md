@@ -163,6 +163,15 @@ npm run dev  # Starts on port 5173
 
 ### Backend Tests
 
+### Using Docker
+
+```bash
+docker compose exec -e RAILS_ENV=test backend bundle exec rspec
+docker compose exec backend bundle exec rubocop
+```
+
+### Without Docker
+
 ```bash
 cd backend
 bundle exec rspec
