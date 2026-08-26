@@ -36,10 +36,10 @@ export async function getExpenses(
 /**
  * Fetch all categories
  */
-export async function fetchCategories(): Promise<
-  Array<{ id: number; name: string }>
-> {
-  const response = await fetch(`${API_BASE_URL}/categories`);
+export async function fetchCategories(
+  signal?: AbortSignal,
+): Promise<Category[]> {
+  const response = await fetch(`${API_BASE_URL}/categories`, { signal });
   if (!response.ok) {
     throw new Error("Failed to fetch categories");
   }
@@ -87,7 +87,7 @@ export async function createCategory(
   });
 
   if (!response.ok) {
-    throw new Error("Failed to create expense");
+    throw new Error("Failed to create category");
   }
 
   return response.json();

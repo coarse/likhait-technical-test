@@ -9,10 +9,13 @@ import { ExpenseForm } from "../components/ExpenseForm";
 import { CategoryForm } from "../components/CategoryForm";
 import { Modal, Button } from "../vibes";
 import { COLORS } from "../constants/colors";
+import { useCategories } from "../hooks/useCategories";
 
 const HistoryPage: React.FC = () => {
+  const { options: categoryOptions, fetchData: fetchCategories } =
+    useCategories();
   const [expenses, setExpenses] = useState<Expense[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [isExpensesLoading, setIsExpensesLoading] = useState(true);
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [isExpenseModalOpen, setIsExpenseModalOpen] = useState(false);
 
@@ -53,13 +56,13 @@ const HistoryPage: React.FC = () => {
 
   const fetchExpenses = async () => {
     try {
-      setLoading(true);
+      setIsExpensesLoading(true);
       const data = await getExpenses(selectedYear, selectedMonth);
       setExpenses(data);
     } catch (error) {
       console.error("Error fetching expenses:", error);
     } finally {
-      setLoading(false);
+      setIsExpensesLoading(false);
     }
   };
 
@@ -77,6 +80,7 @@ const HistoryPage: React.FC = () => {
     try {
       await createCategory(data);
       setIsCategoryModalOpen(false);
+      fetchCategories();
     } catch (error) {
       console.error("Error creating category:", error);
       throw error;
@@ -186,7 +190,7 @@ const HistoryPage: React.FC = () => {
       />
 
       <div>
-        {loading ? (
+        {isExpensesLoading ? (
           <div style={loadingStyle}>Loading...</div>
         ) : (
           <>
@@ -223,6 +227,7 @@ const HistoryPage: React.FC = () => {
         <ExpenseForm
           onSubmit={handleAddExpense}
           onCancel={() => setIsExpenseModalOpen(false)}
+          categoryOptions={categoryOptions}
         />
       </Modal>
     </div>
