@@ -202,6 +202,7 @@ const HistoryPage: React.FC = () => {
             <div style={{ marginTop: "32px" }}>
               <CalendarExpenseTable
                 expenses={expenses}
+                categoryOptions={categoryOptions}
                 onExpenseUpdated={fetchExpenses}
               />
             </div>
