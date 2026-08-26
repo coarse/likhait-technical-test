@@ -1,5 +1,5 @@
 /**
- * Form component for adding/editing expenses
+ * Form component for adding categories
  */
 
 import React from "react";
