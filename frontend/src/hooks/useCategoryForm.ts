@@ -1,5 +1,5 @@
 /**
- * Custom hook for managing caategory form state and validation
+ * Custom hook for managing category form state and validation
  */
 
 import { useState } from "react";
@@ -37,8 +37,6 @@ export function useCategoryForm({
     if (!formData.name) {
       newErrors.name = "Name is required";
     }
-
-    console.log(isSingleEmoji(formData.icon));
 
     if (!formData.icon) {
       newErrors.icon = "Icon is required";
