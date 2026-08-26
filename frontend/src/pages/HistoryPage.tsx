@@ -101,15 +101,23 @@ const HistoryPage: React.FC = () => {
   // Calculate category breakdown
   const categoryData = expenses.reduce(
     (acc, expense) => {
-      const category = expense.category || "Uncategorized";
+      const category = expense.category_name || "Uncategorized";
       if (!acc[category]) {
-        acc[category] = { category, amount: 0, count: 0 };
+        acc[category] = {
+          name: expense.category_name,
+          icon: expense.category_icon,
+          amount: 0,
+          count: 0,
+        };
       }
       acc[category].amount += Number(expense.amount);
       acc[category].count += 1;
       return acc;
     },
-    {} as Record<string, { category: string; amount: number; count: number }>,
+    {} as Record<
+      string,
+      { name: string; icon: string; amount: number; count: number }
+    >,
   );
 
   const categories = Object.values(categoryData).sort(
