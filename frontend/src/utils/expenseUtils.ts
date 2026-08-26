@@ -29,6 +29,18 @@ export function formatDate(date: Date): string {
 }
 
 /**
+ * Comparison between two dates
+ */
+export function compareDates(date1: Date, date2: Date): number {
+  const t1 = date1.getTime();
+  const t2 = date2.getTime();
+
+  if (t1 < t2) return -1;
+  if (t1 > t2) return 1;
+  return 0;
+}
+
+/**
  * Get days in month
  */
 export function getDaysInMonth(year: number, month: number): number {
