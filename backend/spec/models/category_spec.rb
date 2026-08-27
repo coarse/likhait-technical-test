@@ -1,4 +1,27 @@
 require 'rails_helper'
 
 RSpec.describe Category, type: :model do
+  describe 'validations' do
+    it 'is valid with a name' do
+      expect(build(:category, name: "Food")).to be_valid
+    end
+
+    it 'is invalid without a name' do
+      expect(build(:category, name: nil)).not_to be_valid
+    end
+
+    it 'is invalid with an empty name' do
+      expect(build(:category, name: '')).not_to be_valid
+    end
+
+    it 'is invalid with a duplicate name (case-insensitive)' do
+      create(:category, name: 'Food')
+      expect(build(:category, name: 'food')).not_to be_valid
+      expect(build(:category, name: 'FOOD')).not_to be_valid
+    end
+
+    it 'is valid with a name and icon' do
+      expect(build(:category, name: 'Food', icon: '🍔')).to be_valid
+    end
+  end
 end
