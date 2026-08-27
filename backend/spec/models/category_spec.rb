@@ -15,7 +15,7 @@ RSpec.describe Category, type: :model do
     end
 
     it 'is invalid with a duplicate name (case-insensitive)' do
-      create(:category, name: 'Food')
+      create(:category, name: 'Food', icon: "🍔")
       expect(build(:category, name: 'food')).not_to be_valid
       expect(build(:category, name: 'FOOD')).not_to be_valid
     end
