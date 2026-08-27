@@ -21,6 +21,7 @@ class AddIconToCategories < ActiveRecord::Migration[7.2]
     ICON_MAPPING.each do |name, icon|
       Category.where(name: name, icon: nil).update_all(icon: icon)
     end
+    Category.where(icon: nil).update_all(icon: "📦")
   end
 
   def down
